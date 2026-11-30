@@ -126,6 +126,18 @@ class Boy:
         draw_rectangle(*self.get_bb())
 
     # 바운딩 박스: (left, bottom, right, top)
+    def __getstate__(self):
+        return {
+            "x": self.x,
+            "y": self.y,
+            "face_dir": self.face_dir,
+            "xdir": self.xdir,
+            "ydir": self.ydir,
+            "state": self.state,
+            "frame": self.frame,
+            "ball_count": self.ball_count,
+        }
+
     def get_bb(self):
         return self.x - 20, self.y - 50, self.x + 20, self.y + 50
 

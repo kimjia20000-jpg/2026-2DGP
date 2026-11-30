@@ -24,6 +24,12 @@ class Ball:
         draw_rectangle(*self.get_bb())
 
     # 바운딩 박스: (left, bottom, right, top)
+    def __getstate__(self):
+        return {
+            "x": self.x,
+            "y": self.y,
+        }
+
     def get_bb(self):
         r = self.radius
         return self.x - r, self.y - r, self.x + r, self.y + r

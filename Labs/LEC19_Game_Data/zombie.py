@@ -340,6 +340,22 @@ class Zombie:
         draw_rectangle(*self.get_bb())
 
     # 바운딩 박스: (left, bottom, right, top)
+    def __getstate__(self):
+        return {
+            "name": self.name,
+            "x": self.x,
+            "y": self.y,
+            "size": self.size,
+            "loc_no": self.loc_no,
+            "tx": self.tx,
+            "ty": self.ty,
+            "dir": self.dir,
+            "state": self.state,
+            "frame": self.frame,
+            "ball_count": self.ball_count,
+            "target": self.blackboard.target,
+        }
+
     def get_bb(self):
         r = 50 * self.size
         return self.x - r, self.y - r, self.x + r, self.y + r
